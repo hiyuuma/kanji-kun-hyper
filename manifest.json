@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "幹事くんハイパァ",
+  "version": "0.1.0",
+  "description": "飲み会の気配を検知し、店候補をサイドパネルに表示します",
+  "action": {
+    "default_title": "幹事くんハイパァ"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.ts",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/index.html"
+  },
+  "options_ui": {
+    "page": "src/options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage", "tabs", "sidePanel", "scripting"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://webservice.recruit.co.jp/*",
+    "https://tabelog.com/*",
+    "https://*.gnavi.co.jp/*",
+    "https://www.hotpepper.jp/*",
+    "https://retty.me/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://tabelog.com/*",
+        "https://*.gnavi.co.jp/*",
+        "https://www.hotpepper.jp/*",
+        "https://retty.me/*"
+      ],
+      "js": ["src/content/content.ts"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>幹事くんハイパァ — 設定</title>
+    <script type="module" crossorigin src="/assets/index.html-BquUGoPE.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/prefilter-Cr_YkVhx.js">
+    <link rel="modulepreload" crossorigin href="/assets/settings-DshyP78m.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CbvckuCQ.css">
+  </head>
+  <body>
+    <h1>幹事くんハイパァ 設定</h1>
+
+    <form id="settings-form">
+      <fieldset>
+        <legend>LLMプロバイダ</legend>
+        <label>
+          <input type="radio" name="provider" value="gemini" checked />
+          Gemini（既定）
+        </label>
+        <label>
+          <input type="radio" name="provider" value="openai" />
+          OpenAI
+        </label>
+        <label>
+          <input type="radio" name="provider" value="anthropic" />
+          Anthropic
+        </label>
+        <label>
+          <input type="radio" name="provider" value="mock" />
+          モック（オフライン）
+        </label>
+      </fieldset>
+
+      <label for="model">モデル</label>
+      <input type="text" id="model" name="model" list="gemini-models" required />
+      <datalist id="gemini-models">
+        <option value="gemini-3.5-flash-lite"></option>
+        <option value="gemini-3.8-flash"></option>
+      </datalist>
+
+      <label for="api-gemini">Gemini APIキー</label>
+      <input type="password" id="api-gemini" autocomplete="off" />
+
+      <label for="api-openai">OpenAI APIキー</label>
+      <input type="password" id="api-openai" autocomplete="off" />
+
+      <label for="api-anthropic">Anthropic APIキー</label>
+      <input type="password" id="api-anthropic" autocomplete="off" />
+
+      <label for="api-hotpepper">ホットペッパーグルメ APIキー（任意）</label>
+      <input type="password" id="api-hotpepper" autocomplete="off" />
+
+      <label class="checkbox">
+        <input type="checkbox" id="auto-analyze" />
+        事前判定を通ったら自動で解析する（opt-in）
+      </label>
+
+      <label for="confidence">確信度しきい値（0〜1）</label>
+      <input type="range" id="confidence" min="0" max="1" step="0.05" value="0.6" />
+      <output id="confidence-value">0.6</output>
+
+      <button type="submit" class="btn-primary">保存</button>
+      <p id="save-status" class="status" aria-live="polite"></p>
+    </form>
+
+    <section class="privacy">
+      <h2>プライバシーについて</h2>
+      <ul>
+        <li>
+          解析時、ページ本文（引用・署名を除去し最大6,000字に切り詰めたもの）が、選択したLLMプロバイダのAPIへ送信されます。
+        </li>
+        <li>
+          APIキーはこのブラウザの chrome.storage.local にのみ保存され、Chromeアカウント同期の対象になりません。
+        </li>
+        <li>
+          Gemini の無料枠では、送信内容が Google の製品改善に利用される場合があります。有料枠では利用されません。気になる場合は有料キーまたは他プロバイダをご利用ください。
+        </li>
+      </ul>
+    </section>
+
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>幹事くんハイパァ</title>
+    <script type="module" crossorigin src="/assets/index.html-D3TE9GZd.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/prefilter-Cr_YkVhx.js">
+    <link rel="modulepreload" crossorigin href="/assets/settings-DshyP78m.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-888BMnMd.css">
+  </head>
+  <body>
+    <header class="header">
+      <h1>幹事くんハイパァ</h1>
+      <button type="button" id="open-options" class="btn-secondary">設定</button>
+    </header>
+
+    <section id="page-info" class="card">
+      <h2>現在のページ</h2>
+      <p id="page-title" class="muted"></p>
+      <p id="page-url" class="url"></p>
+    </section>
+
+    <section id="prefilter-section" class="card">
+      <h2>事前判定</h2>
+      <p id="prefilter-status"></p>
+      <p id="prefilter-keywords" class="keywords"></p>
+    </section>
+
+    <section class="card actions">
+      <button type="button" id="analyze-btn" class="btn-primary" disabled>解析する</button>
+      <p id="mode-note" class="note"></p>
+    </section>
+
+    <section id="result-section" class="card hidden">
+      <h2>解析結果</h2>
+      <dl id="summary" class="summary"></dl>
+      <h3>お店候補</h3>
+      <ul id="shop-list" class="shop-list"></ul>
+    </section>
+
+    <section id="error-section" class="card error hidden">
+      <p id="error-text"></p>
+    </section>
+
+    <footer class="footer">
+      <p class="privacy">解析時にページ本文が選択中のLLMプロバイダへ送信されます。</p>
+    </footer>
+
+  </body>
+</html>
